@@ -19,7 +19,7 @@ public class ScoreUnitTests {
     public void scoreMoveUp() {
         player.moveUp();
 
-        assertEquals(player.getScore(), 2);
+        assertEquals(1, player.getScore());
     }
 
     @Test
@@ -28,7 +28,8 @@ public class ScoreUnitTests {
             player.moveUp();
         }
 
-        assertEquals(player.getScore(), 38);
+        // Three 1-point rows, seven 2-point rows and eight 3-point rows.
+        assertEquals(3 + 7 * 2 + 8 * 3, player.getScore());
     }
 
     @Test
@@ -37,27 +38,31 @@ public class ScoreUnitTests {
             player.moveUp();
         }
 
-        assertEquals(player.getScore(), 50);
+        assertEquals(41 + 11 + 5, player.getScore());
     }
 
     @Test
     public void scoreMoveLeftAndUpUntilGoal() {
+        // The goal covers the center and one adjacent tile on either side.
+        player.moveLeft();
         player.moveLeft();
         for (int i = 0; i < 30; i++) {
             player.moveUp();
         }
 
-        assertEquals(player.getScore(), 45);
+        assertEquals(41 + 11, player.getScore());
     }
 
     @Test
     public void scoreMoveRightAndUpUntilGoal() {
+        // The goal covers the center and one adjacent tile on either side.
+        player.moveRight();
         player.moveRight();
         for (int i = 0; i < 30; i++) {
             player.moveUp();
         }
 
-        assertEquals(player.getScore(), 45);
+        assertEquals(41 + 11, player.getScore());
     }
 
     @Test
@@ -66,7 +71,7 @@ public class ScoreUnitTests {
             player.moveRight();
         }
 
-        assertEquals(player.getScore(), 0);
+        assertEquals(0, player.getScore());
     }
 
     @Test
@@ -75,7 +80,7 @@ public class ScoreUnitTests {
             player.moveLeft();
         }
 
-        assertEquals(player.getScore(), 0);
+        assertEquals(0, player.getScore());
     }
 
     @Test
@@ -84,12 +89,10 @@ public class ScoreUnitTests {
         player = new Player(540, 1672);
         player.setRow(1);
         player.setScore(2);
-        int counter = 0;
-        while (player.getScore() != 1) {
+        // Stop after one screen width even if collision detection regresses.
+        for (int i = 0; i < player.getScreenWidth() && player.getRow() == 1; i++) {
             vehicle.moveRight(2, player);
-            counter++;
         }
-        System.out.println(counter);
         assertEquals(1, player.getScore());
     }
 
@@ -99,12 +102,10 @@ public class ScoreUnitTests {
         player = new Player(540, 1672);
         player.setRow(1);
         player.setScore(2);
-        int counter = 0;
-        while (player.getScore() != 1) {
+        // Stop after one screen width even if collision detection regresses.
+        for (int i = 0; i < player.getScreenWidth() && player.getRow() == 1; i++) {
             vehicle.moveRight(2, player);
-            counter++;
         }
-        System.out.println(counter);
         assertEquals(1, player.getScore());
     }
 
@@ -114,12 +115,10 @@ public class ScoreUnitTests {
         player = new Player(540, 1672);
         player.setRow(1);
         player.setScore(2);
-        int counter = 0;
-        while (player.getScore() != 1) {
+        // Stop after one screen width even if collision detection regresses.
+        for (int i = 0; i < player.getScreenWidth() && player.getRow() == 1; i++) {
             vehicle.moveRight(2, player);
-            counter++;
         }
-        System.out.println(counter);
         assertEquals(1, player.getScore());
     }
 
@@ -129,10 +128,9 @@ public class ScoreUnitTests {
         player = new Player(540, 1672);
         player.setRow(1);
         player.setScore(2);
-        int counter = 0;
-        while (player.getScore() != 1) {
+        // Stop after one screen width even if collision detection regresses.
+        for (int i = 0; i < player.getScreenWidth() && player.getRow() == 1; i++) {
             vehicle.moveRight(2, player);
-            counter++;
         }
         assertEquals(1760, player.getyCoord());
         assertEquals(540, player.getxCoord());

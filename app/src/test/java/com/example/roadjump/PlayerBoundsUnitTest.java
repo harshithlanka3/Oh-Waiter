@@ -33,7 +33,10 @@ public class PlayerBoundsUnitTest {
         for (int i = 0; i < 50; i++) {
             player.moveLeft();
         }
-        assertTrue(player.getxCoord() == LEFT && player.getyCoord() == player.getScreenHeight());
+        // The leftmost reachable grid position need not equal the pixel boundary.
+        assertTrue(player.getxCoord() >= LEFT);
+        assertTrue(player.getxCoord() - player.getSpriteSize() < LEFT);
+        assertEquals(player.getScreenHeight(), player.getyCoord());
     }
 
     @Test

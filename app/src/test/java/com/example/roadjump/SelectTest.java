@@ -2,11 +2,8 @@ package com.example.roadjump;
 
 import org.junit.Before;
 import org.junit.Test;
-import android.os.Looper;
 
 import static org.junit.Assert.*;
-
-import android.widget.EditText;
 
 /**
  * Example local unit test, which will execute on the development machine (host).

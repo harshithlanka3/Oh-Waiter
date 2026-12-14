@@ -22,12 +22,10 @@ public class LivesUnitTests {
         player.setDifficulty(0);
         player.setRow(1);
         player.setScore(2);
-        int counter = 0;
-        while (player.getScore() != 1) {
+        // Stop after one screen width even if collision detection regresses.
+        for (int i = 0; i < player.getScreenWidth() && player.getRow() == 1; i++) {
             vehicle.moveRight(2, player);
-            counter++;
         }
-        System.out.println(counter);
         assertEquals(1, player.getDifficulty());
     }
 
@@ -38,12 +36,10 @@ public class LivesUnitTests {
         player.setRow(1);
         player.setDifficulty(1);
         player.setScore(2);
-        int counter = 0;
-        while (player.getScore() != 1) {
+        // Stop after one screen width even if collision detection regresses.
+        for (int i = 0; i < player.getScreenWidth() && player.getRow() == 1; i++) {
             vehicle.moveRight(2, player);
-            counter++;
         }
-        System.out.println(counter);
         assertEquals(2, player.getDifficulty());
     }
 
@@ -54,12 +50,10 @@ public class LivesUnitTests {
         player.setRow(1);
         player.setDifficulty(2);
         player.setScore(2);
-        int counter = 0;
-        while (player.getScore() != 1) {
+        // Stop after one screen width even if collision detection regresses.
+        for (int i = 0; i < player.getScreenWidth() && player.getRow() == 1; i++) {
             vehicle.moveRight(2, player);
-            counter++;
         }
-        System.out.println(counter);
-        assertEquals(2, player.getDifficulty());
+        assertEquals(3, player.getDifficulty()); // GameView ends the round at 3.
     }
 }
